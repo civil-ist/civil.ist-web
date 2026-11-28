@@ -1,0 +1,11 @@
+# civil.ist
+
+Static public website and Privacy Policy for **Civilist** (`civil.ist Inc.`), hosted via GitHub Pages at `https://civil.ist`.
+
+## Structure
+
+- `index.html` — Public landing page, product overview, support contacts, and legal entity footer
+- `privacy/index.html` — Privacy Policy (`https://civil.ist/privacy/`)
+- `styles.css` — Zero-dependency stylesheet
+- `CNAME` — Custom domain (`civil.ist`) for GitHub Pages
+- `.nojekyll` — Disables Jekyll preprocessing on GitHub Pages
