@@ -5,6 +5,7 @@ Static public website and Privacy Policy for **Civilist** (`civil.ist Inc.`), ho
 ## Structure
 
 - `index.html` — Public landing page, product overview, support contacts, and legal entity footer
+- `essay/index.html` — Flagship essay, *Beyond Flat Chat and Single Keys* (`https://civil.ist/essay/`)
 - `privacy/index.html` — Privacy Policy (`https://civil.ist/privacy/`)
 - `styles.css` — Zero-dependency stylesheet
 - `CNAME` — Custom domain (`civil.ist`) for GitHub Pages
