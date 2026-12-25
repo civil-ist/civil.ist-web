@@ -22,6 +22,51 @@
 
   const nrefs = Array.from(document.querySelectorAll(".nref"));
   const sidenotes = Array.from(document.querySelectorAll(".sidenote"));
+  const themeToggles = Array.from(document.querySelectorAll("[data-theme-toggle]"));
+  const themeColorMeta = document.getElementById("theme-color");
+  const THEME_KEY = "civilist-essay-theme";
+  const darkMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function getEffectiveTheme() {
+    const explicit = document.documentElement.dataset.theme;
+    if (explicit === "dark" || explicit === "light") return explicit;
+    return darkMedia && darkMedia.matches ? "dark" : "light";
+  }
+
+  function syncThemeUI() {
+    const current = getEffectiveTheme();
+    const isDark = current === "dark";
+    const nextLabel = isDark ? "Switch to light theme" : "Switch to dark theme";
+    themeToggles.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", nextLabel);
+      btn.setAttribute("title", nextLabel);
+    });
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#0f1115" : "#ffffff");
+    }
+  }
+
+  themeToggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {}
+      syncThemeUI();
+    });
+  });
+
+  if (darkMedia && typeof darkMedia.addEventListener === "function") {
+    darkMedia.addEventListener("change", () => {
+      if (!document.documentElement.dataset.theme) {
+        syncThemeUI();
+      }
+    });
+  }
+
+  syncThemeUI();
 
   function isDesktop() {
     return window.innerWidth >= DESKTOP_BP;
@@ -125,6 +170,7 @@
     if (topbar) {
       topbar.classList.toggle("is-visible", pastHero);
     }
+    document.body.classList.toggle("has-topbar", pastHero);
 
     const triggerOffset = window.innerHeight * 0.32;
     let activeIdx = 0;
