@@ -15,7 +15,7 @@
     (function () {
       var saved = null;
       try {
-        saved = localStorage.getItem("civilist-essay-theme");
+        saved = localStorage.getItem("civilist-theme") || localStorage.getItem("civilist-essay-theme");
       } catch (e) {}
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (saved === "light" || saved === "dark") {
@@ -374,6 +374,6 @@
     <p class="colophon-note" id="colophon-note" role="status" aria-live="polite"></p>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

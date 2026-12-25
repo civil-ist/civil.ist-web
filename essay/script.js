@@ -24,7 +24,8 @@
   const sidenotes = Array.from(document.querySelectorAll(".sidenote"));
   const themeToggles = Array.from(document.querySelectorAll("[data-theme-toggle]"));
   const themeColorMeta = document.getElementById("theme-color");
-  const THEME_KEY = "civilist-essay-theme";
+  const THEME_KEY = "civilist-theme";
+  const LEGACY_KEY = "civilist-essay-theme";
   const darkMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function getEffectiveTheme() {
@@ -53,6 +54,7 @@
       document.documentElement.dataset.theme = next;
       try {
         localStorage.setItem(THEME_KEY, next);
+        localStorage.removeItem(LEGACY_KEY);
       } catch {}
       syncThemeUI();
     });
